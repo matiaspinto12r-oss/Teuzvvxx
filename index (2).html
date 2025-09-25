@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz cumpleaños Antonella</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f3d9;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        .sun {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 80px;
+            height: 80px;
+            background-color: #ffeb3b;
+            border-radius: 50%;
+            box-shadow: 0 0 30px #ffeb3b;
+        }
+
+        .sun::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -20px;
+            width: 120px;
+            height: 20px;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 5px,
+                #ffeb3b 5px,
+                #ffeb3b 10px
+            );
+        }
+
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to bottom, #8bc34a, #4caf50);
+            clip-path: polygon(0 100%, 20% 20%, 40% 100%, 60% 30%, 80% 100%, 100% 50%, 100% 100%);
+        }
+
+        .container {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-card {
+            width: 300px;
+            height: 200px;
+            background-color: #fff9c4;
+            border: 4px solid #e91e63;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+            text-align: center;
+            font-size: 2.5em;
+            color: #e91e63;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .speech-bubble {
+            position: absolute;
+            background-color: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 20px;
+            padding: 15px;
+            width: 200px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-size: 1em;
+            color: #0d47a1;
+            text-align: center;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            margin-left: -15px;
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: #e3f2fd transparent;
+            display: block;
+            width: 0;
+        }
+
+        .bubble-1 {
+            top: 15%;
+            left: 20%;
+        }
+
+        .bubble-2 {
+            top: 60%;
+            right: 20%;
+        }
+
+        .heart {
+            position: absolute;
+            color: #e91e63;
+            font-size: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .music-button {
+            position: absolute;
+            right: 100px;
+            bottom: 100px;
+            width: 80px;
+            height: 80px;
+            background-color: #ffeb3b;
+            border-radius: 50%;
+            border: 4px solid #ff9800;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 3;
+        }
+
+        .star {
+            position: absolute;
+            color: #ffeb3b;
+            font-size: 30px;
+            bottom: 150px;
+            right: 250px;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sun"></div>
+    <div class="mountain"></div>
+    <div class="container">
+        <div class="main-card">
+            𝑭𝒆𝒍𝒊𝒛 <br>
+            𝑪𝒖𝒎𝒑𝒍𝒆𝒂ñ𝒐𝒔<br>
+            𝑨𝒏𝒕𝒐
+        </div>
+        <div class="speech-bubble bubble-1">
+            Que la pases muy bien en tu dia especial
+        </div>
+        <div class="speech-bubble bubble-2">
+            Gracias por ser una buena amiga
+        </div>
+        <div class="heart" style="top: 10%; right: 10%;">🐶</div>
+        <div class="heart" style="top: 20%; right: 25%;">🐶</div>
+        <div class="heart" style="top: 30%; right: 40%;">🐶</div>
+        <div class="heart" style="top: 15%; right: 60%;">🐶</div>
+        <div class="heart" style="top: 10%; right: 75%;">🐶</div>
+        <div class="star">⭐</div>
+        <div class="music-button" onclick="toggleMusic()">🎵</div>
+    </div>
+
+    <audio id="birthdayMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-1886.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <script>
+        let music = document.getElementById('birthdayMusic');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+    </script>
+</body>
+</html>
